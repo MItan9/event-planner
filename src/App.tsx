@@ -1,16 +1,15 @@
 import { useState } from "react";
 import "./App.css";
 import MonthlyCalendar from "./components/Calendar/MonthlyCalendar";
-import { createDate } from "./utils/createDate";
-import { createMonth } from "./utils/createMonth";
-
-console.log('createMonth', createMonth({locale: 'en-US'}).createMonthDays());
 
 
 function App() {
+  const [selectedDate, setSelectedDate] = useState(new Date());
+
   return (
     <>
-      {/* <MonthlyCalendar /> */}
+      {/* <MonthlyCalendar locale='en' selectDate={selectDate} selectedDate={selectedDate}/> */}
+      <MonthlyCalendar />
     </>
   );
 }

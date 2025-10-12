@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import  { useState, useMemo } from "react";
 import NextPrevButton from "../nextPrevButton/NextPrevButton";
 
 import SwitchButtons from "../switchButtons/SwitchButtons";
@@ -73,17 +73,30 @@ function getWeekdayLabels(
   return first === 1 ? [...labels.slice(1), labels[0]] : labels;
 }
 
+function addMonths(date:Date, delta: number): Date{
+    const d= new Date(date);
+    d.setMonth(d.getMonth() + delta);
+
+    return new Date(d.getFullYear(), d.getMonth(), 1);
+}
+
 export default function MonthlyCalendar({
   initialDate = new Date(),
   locale = "en-EN",
   firstDayOfWeek = 1,
   className,
 }: CalendarProps) {
-  const [viewDate] = useState(
+  const [viewDate, setViewDate] = useState(
     new Date(initialDate.getFullYear(), initialDate.getMonth(), 1),
   );
 
-  const matrix = useMemo(
+    const goPrev = () => setViewDate((d) => addMonths(d, -1));
+    const goNext = () => setViewDate((d) => addMonths(d, +1));
+    const goToday = () => setViewDate(new Date(today.getFullYear(), today.getMonth(), 1));
+
+
+
+    const matrix = useMemo(
     () => getMonthMatrix(viewDate, firstDayOfWeek),
     [viewDate, firstDayOfWeek],
   );
@@ -96,13 +109,10 @@ export default function MonthlyCalendar({
     month: "long",
     year: "numeric",
   }).format(viewDate);
-  const [currentDate] = useState<Date>(
-    new Date(
-      initialDate.getFullYear(),
-      initialDate.getMonth(),
-      initialDate?.getDate(),
-    ),
-  );
+
+
+  const today = useMemo(() => new Date(), []);
+
 
   return (
     <div className="min-h-screen bg-neutral-50 p-6">
@@ -113,7 +123,8 @@ export default function MonthlyCalendar({
         <header className="flex items-center  gap-4 border-b px-6 py-4">
           <div className="flex items-center justify-between w-full">
             <div className="">
-              <NextPrevButton />
+                <NextPrevButton onPrev={goPrev} onNext={goNext} onToday={goToday} />
+
             </div>
 
             <div className="absolute left-1/2 -translate-x-1/2">
@@ -138,7 +149,8 @@ export default function MonthlyCalendar({
             <div key={wIdx} className="grid grid-cols-7 gap-1.5">
               {week.map((day, dIdx) => {
                 const inMonth = isSameMonth(day, viewDate);
-                const currDate = isCurrentDay(day, currentDate);
+                  const currDate = isCurrentDay(day, today);
+
                 return (
                   <div
                     key={dIdx}

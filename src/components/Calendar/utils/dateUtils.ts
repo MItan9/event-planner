@@ -1,7 +1,6 @@
 const FIRST_DAY_OF_WEEK: 0 | 1 = 1;
 
 function startOfMonth(date: Date): Date {
-  // TODO: вернуть 1-е число месяца date
   return new Date(date.getFullYear(), date.getMonth(), 1);
 }
 

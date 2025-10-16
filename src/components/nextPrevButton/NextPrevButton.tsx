@@ -1,14 +1,11 @@
-
 export interface NextPrevButtonProps {
-    onPrev: () => void;
-    onNext: () => void;
-    onToday?: () => void;
+  onPrev: () => void;
+  onNext: () => void;
+  onToday?: () => void;
 }
 
-
 export default function NextPrevButton(props: NextPrevButtonProps) {
-
-    return (
+  return (
     <div className="flex inline-flex items-center gap-0.5">
       <button
         type="button"
@@ -18,14 +15,14 @@ export default function NextPrevButton(props: NextPrevButtonProps) {
       >
         ‹
       </button>
-        <button
-            type="button"
-            aria-label="Today"
-            onClick={props.onToday}
-            className="hidden md:flex bg-neutral-50 px-3 text-sm hover:bg-neutral-200"
-        >
-            Today
-        </button>
+      <button
+        type="button"
+        aria-label="Today"
+        onClick={props.onToday}
+        className="hidden md:flex bg-neutral-50 px-3 text-sm hover:bg-neutral-200"
+      >
+        Today
+      </button>
 
       <button
         type="button"
